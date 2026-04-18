@@ -2,18 +2,19 @@ import 'package:flutter/material.dart';
 
 class Questao extends StatelessWidget {
 
-  final String texto;
+  final String text;
 
-  Questao(this.texto);
+  Questao(this.text);
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
       margin: EdgeInsets.all(10),
-      child: Text(
-        texto,
-        style: TextStyle(fontSize: 28),
+      child: 
+      Text(
+        text,
+        style: TextStyle(fontSize: 28, color: Colors.white),
         textAlign: TextAlign.center,
       ),
     );

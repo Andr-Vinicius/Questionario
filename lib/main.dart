@@ -5,72 +5,83 @@ import 'package:questionario/resultado.dart';
 main() => runApp(QuestionarioApp());
 
 class _QuestionarioAppState extends State<QuestionarioApp> {
-  var _perguntaSelecionada = 0;
-  var _pontuacaoTotal = 0;
-  final _perguntas = const [
+  var _selectedQuestion = 0;
+  var _totalScore = 0;
+  final _questions = const [
     {
-      'texto': 'Qual é a sua cor favorita?',
-      'respostas': [
-        {'texto': 'Preto', 'pontuacao': 0},
-        {'texto': 'Vermelho', 'pontuacao': 0},
-        {'texto': 'Verde', 'pontuacao': 1},
-        {'texto': 'Azul', 'pontuacao': 1},
+      'text': 'Qual é a sua cor favorita?',
+      'answers': [
+        {'text': 'Preto', 'score': 0},
+        {'text': 'Vermelho', 'score': 0},
+        {'text': 'Verde', 'score': 1},
+        {'text': 'Azul', 'score': 1},
       ],
     },
     {
-      'texto': 'Qual é o seu personagem favorito de Star Wars?',
-      'respostas': [
-        {'texto': 'Luke', 'pontuacao': 1},
-        {'texto': 'Darth Vader', 'pontuacao': 1},
-        {'texto': 'Han Solo', 'pontuacao': 0},
-        {'texto': 'Darth Maul', 'pontuacao': 0},
+      'text': 'Qual é o seu personagem favorito de Star Wars?',
+      'answers': [
+        {'text': 'Luke', 'score': 1},
+        {'text': 'Darth Vader', 'score': 1},
+        {'text': 'Han Solo', 'score': 0},
+        {'text': 'Darth Maul', 'score': 0},
       ],
     },
     {
-      'texto': 'Qual é o seu filme favorito da saga original?',
-      'respostas': [
-        {'texto': 'A New Hope', 'pontuacao': 1},
-        {'texto': 'The Empire Strikes Back', 'pontuacao': 0},
-        {'texto': 'Return of the Jedi', 'pontuacao': 1},
+      'text': 'Qual é o seu filme favorito da saga original?',
+      'answers': [
+        {'text': 'A New Hope', 'score': 1},
+        {'text': 'The Empire Strikes Back', 'score': 0},
+        {'text': 'Return of the Jedi', 'score': 1},
       ],
     },
   ];
 
-
-
   // Ideal é criar o método dentro da classe
-  void _responseButton(int pontuacao) {
-    setState(() {
-      _perguntaSelecionada++;
-      _pontuacaoTotal += pontuacao;
+  void _responseButton(int score) {
+    if (hasQuestion) {
+      setState(() {
+        _selectedQuestion++;
+        _totalScore += score;
+      });
+    }
+  }
 
+  void _restart() {
+    setState(() {
+      _selectedQuestion = 0;
+      _totalScore = 0;
     });
   }
 
-  bool get existePergunta {
-    return _perguntaSelecionada < _perguntas.length;
+  bool get hasQuestion {
+    return _selectedQuestion < _questions.length;
   }
 
   @override
   Widget build(BuildContext context) {
-
-        
-    /*for (String resposta in respostas) {
-      widgets.add(Resposta(resposta, _responseButton));
-    }*/
-
     // Widget filho
     return MaterialApp(
       // Rota inicial do aplicativo
       home: Scaffold(
-        appBar: AppBar(title: Text('Perguntas')),
-        body: existePergunta
-            ? Questionario(
-                perguntaSelecionada: _perguntaSelecionada,
-                perguntas: _perguntas,
-                responseButton: _responseButton,
-              )
-            : Resultado(_pontuacaoTotal),
+        appBar: AppBar(
+          title: Text('Jedi ou Sith?', style: TextStyle(color: Colors.white),),
+          backgroundColor: Color(0xFF0D8AA6),
+        ),
+        body: Container(
+          decoration: BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage('assets/images/fundo.jpg'),
+              fit: BoxFit.cover,
+            ),
+          ),
+          child: hasQuestion
+              ? Questionario(
+                  selectedQuestion: _selectedQuestion,
+                  questions: _questions,
+                  responseButton: _responseButton,
+                )
+              : Resultado(_totalScore, _restart),
+        ),
       ),
     );
   }

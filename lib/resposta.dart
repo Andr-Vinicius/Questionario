@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 class Resposta extends StatelessWidget {
-  final String texto;
+  final String text;
   final void Function() onPressed;
 
-  Resposta(this.texto, this.onPressed);
+  Resposta(this.text, this.onPressed);
 
   @override
   Widget build(BuildContext context) {
@@ -13,11 +13,11 @@ class Resposta extends StatelessWidget {
       margin: EdgeInsets.all(10),
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.blue,
-          textStyle: TextStyle(fontSize: 20, color: Colors.white),
+          backgroundColor: Color(0xFF0D8AA6),
         ),
-        child: Text(texto),
         onPressed: onPressed,
+        child:
+        Text(text, style: TextStyle(fontSize: 18, color: Colors.white),),
       ),
     );
   }

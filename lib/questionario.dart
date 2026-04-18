@@ -3,18 +3,18 @@ import 'package:questionario/questao.dart';
 import 'package:questionario/resposta.dart';
 
 class Questionario extends StatelessWidget {
-  final int perguntaSelecionada;
-  final List<Map<String, Object>> perguntas;
+  final int selectedQuestion;
+  final List<Map<String, Object>> questions;
   final void Function(int) responseButton;
 
-  bool get existePergunta {
-    return perguntaSelecionada < perguntas.length;
+  bool get hasQuestion {
+    return selectedQuestion < questions.length;
   }
 
   const Questionario({
     super.key,
-    required this.perguntaSelecionada,
-    required this.perguntas,
+    required this.selectedQuestion,
+    required this.questions,
     required this.responseButton,
   });
 
@@ -22,15 +22,15 @@ class Questionario extends StatelessWidget {
   Widget build(BuildContext context) {
 
     // Abordagem mais declarativa
-  List<Map<String, Object>>? respostas = existePergunta
-        ? perguntas[perguntaSelecionada]['respostas'] as List<Map<String, Object>>
+  List<Map<String, Object>>? respostas = hasQuestion
+        ? questions[selectedQuestion]['answers'] as List<Map<String, Object>>
         : null;
 
     return Column(
       children: [
-        Questao(perguntas[perguntaSelecionada]['texto'] as String),
+        Questao(questions[selectedQuestion]['text'] as String),
         // RaisedButton foi substituído por ElevatedButton
-        ...respostas?.map((resposta) => Resposta(resposta['texto'] as String, () => responseButton(resposta['pontuacao'] as int))).toList() ?? [],
+        ...respostas?.map((resposta) => Resposta(resposta['text'] as String, () => responseButton(resposta['score'] as int))).toList() ?? [],
       ],
     );
   }
